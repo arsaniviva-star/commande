@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commande Snack</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f7f7f7; padding:20px; }
+    h1 { text-align:center; }
+    form { background:#fff; padding:20px; border-radius:8px; max-width:500px; margin:auto; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    label { display:block; margin-top:15px; font-weight:bold; }
+    input, select, textarea, button { width:100%; padding:10px; margin-top:5px; }
+    textarea { resize:vertical; }
+    button { background:#27ae60; color:white; border:none; border-radius:5px; font-size:16px; margin-top:20px; cursor:pointer; }
+    button:hover { background:#219150; }
+  </style>
+</head>
+<body>
+
+<h1>Commande Snack</h1>
+
+<form id="orderForm">
+  <label>Prénom</label>
+  <input type="text" id="prenom" required />
+
+  <label>Classe</label>
+  <input type="text" id="classe" required />
+
+  <label>Choisis ton plat</label>
+  <select id="plat" required>
+    <option value="">-- Sélectionne --</option>
+    <option>Tasty Crousty – 8€</option>
+    <option>Burger Frites – 6€</option>
+    <option>Pizza – 6€</option>
+  </select>
+
+  <label>Personnalisation (ajouter / enlever)</label>
+  <textarea id="details" placeholder="Ex: sans fromage, sans salade, plus de sauce..."></textarea>
+
+  <button type="submit">Envoyer la commande</button>
+</form>
+
+<script>
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const prenom = document.getElementById('prenom').value;
+    const classe = document.getElementById('classe').value;
+    const plat = document.getElementById('plat').value;
+    const details = document.getElementById('details').value;
+
+    const message = `Commande Snack%0APrénom: ${prenom}%0AClasse: ${classe}%0APlat: ${plat}%0ADétails: ${details}`;
+
+    // ENVOI PAR WHATSAPP (fonctionne sans serveur)
+    window.location.href = `https://wa.me/33768662889?text=${message}`;
+  });
+</script>
+
+</body>
+</html>
